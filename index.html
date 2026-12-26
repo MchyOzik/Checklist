@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noteline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <figure class="karakter">
+      <img src="gambar/karakter.jpg" alt="Karakter berambut ungu panjang di kamar">
+    </figure>
+
+    <section class="meja">
+      <header>
+        <h1 id="nama">Noteline</h1>
+        <select id="daftar" aria-label="Lompat ke halaman"></select>
+      </header>
+
+      <div class="tab">
+        <button id="tabCatatan" aria-pressed="true">Catatan</button>
+        <button id="tabCeklis" aria-pressed="false">Ceklis harian</button>
+      </div>
+
+      <div class="buku" id="buku">
+        <div class="pita"></div>
+        <article class="kertas" id="kertas" aria-live="polite"></article>
+        <article class="kertas" id="ceklis" hidden>
+          <h2>Ceklis harian</h2>
+          <div class="hari">
+            <button id="kemarin" aria-label="Hari sebelumnya">‹</button>
+            <input type="date" id="tanggal" aria-label="Tanggal">
+            <button id="besok" aria-label="Hari berikutnya">›</button>
+          </div>
+          <progress id="progres" max="1" value="0"></progress>
+          <p id="ringkas" role="status"></p>
+          <ul id="tugas"></ul>
+          <form id="tambah">
+            <input id="teks" maxlength="200" required placeholder="Kebiasaan baru" aria-label="Kebiasaan baru">
+            <button>Tambah</button>
+          </form>
+        </article>
+        <div class="ring" aria-hidden="true"></div>
+      </div>
+
+      <nav>
+        <button id="prev">Sebelumnya</button>
+        <span id="nomor"></span>
+        <button id="next">Berikutnya</button>
+      </nav>
+    </section>
+  </main>
+  <script src="catatan.js"></script>
+  <script src="script.js"></script>
+  <script src="ceklis.js"></script>
+</body>
+</html>
